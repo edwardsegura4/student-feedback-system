@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback and Complaint System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+    This is the ONLY HTML file. It holds every "page" as a <section class="view">.
+    js/script.js shows one section at a time based on the address after the #
+    (for example index.html#login or index.html#dashboard).
+-->
+
+    <!-- ============================================================
+         PUBLIC VIEWS (no sidebar): landing, login, register
+         ============================================================ -->
+
+    <!-- ---------- Landing page ---------- -->
+    <section class="view" id="view-landing">
+        <header class="site-header">
+            <span class="brand"><img class="brand-logo" src="images/logo.png" alt="Caraga State University"> CSUCC Student Feedback System</span>
+            <nav>
+                <a class="btn btn-outline" href="#login">Log In</a>
+                <a class="btn btn-primary" href="#register">Register</a>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <h1>Your voice matters. Share feedback and report concerns easily.</h1>
+            <p>Submit feedback or complaints to your school, then track the status of every submission from one simple dashboard.</p>
+            <div class="hero-buttons">
+                <a class="btn btn-primary" href="#register">Create an Account</a>
+                <a class="btn btn-outline" href="#login">I Already Have an Account</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>How it works</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">📝</div>
+                    <h3>Submit</h3>
+                    <p>Write feedback or a complaint and choose a category such as Academic, Facilities or Faculty.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔎</div>
+                    <h3>Track</h3>
+                    <p>See whether your submission is Pending, Under Review, Resolved or Rejected.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">✏️</div>
+                    <h3>Manage</h3>
+                    <p>Edit a submission while it is pending, or delete it when you no longer need it.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🛡️</div>
+                    <h3>Secure</h3>
+                    <p>Your account is protected with a hashed password and you only see your own records.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="site-footer">&copy; Student Feedback and Complaint Management System</footer>
+    </section>
+
+    <!-- ---------- Login page ---------- -->
+    <section class="view auth-page" id="view-login">
+        <div class="auth-card">
+            <div class="logo"><img src="images/logo.png" alt="Caraga State University"></div>
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Log in to your account</p>
+
+            <div id="loginAlert" class="alert" role="alert"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="login_identifier">Email or Student ID</label>
+                    <input type="text" id="login_identifier" name="identifier" placeholder="you@school.edu or 2024-00123" autocomplete="username">
+                    <div class="field-error" id="login_identifierError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="login_password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="login_password" name="password" placeholder="Enter your password" autocomplete="current-password">
+                        <button type="button" class="toggle-password" data-target="login_password" aria-label="Show password">👁️</button>
+                    </div>
+                    <div class="field-error" id="login_passwordError"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Log In</button>
+            </form>
+
+            <p class="switch">No account yet? <a href="#register">Register here</a></p>
+            <p class="switch"><a href="#landing">&larr; Back to home</a></p>
+        </div>
+    </section>
+
+    <!-- ---------- Registration page ---------- -->
+    <section class="view auth-page" id="view-register">
+        <div class="auth-card wide">
+            <div class="logo"><img src="images/logo.png" alt="Caraga State University"></div>
+            <h1>Create Your Account</h1>
+            <p class="subtitle">Register as a student to submit feedback and complaints</p>
+
+            <div id="registerAlert" class="alert" role="alert"></div>
+
+            <form id="registerForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg_last_name">Last Name</label>
+                        <input type="text" id="reg_last_name" name="last_name" placeholder="Dela Cruz" maxlength="60" autocomplete="family-name">
+                        <div class="field-error" id="reg_last_nameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg_first_name">First Name</label>
+                        <input type="text" id="reg_first_name" name="first_name" placeholder="Juan" maxlength="60" autocomplete="given-name">
+                        <div class="field-error" id="reg_first_nameError"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg_student_id">Student ID</label>
+                        <input type="text" id="reg_student_id" name="student_id" placeholder="2024-00123">
+                        <div class="field-error" id="reg_student_idError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg_email">Email Address</label>
+                        <input type="email" id="reg_email" name="email" placeholder="you@csucc.edu.ph" autocomplete="email">
+                        <div class="field-error" id="reg_emailError"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_course_year">Course and Year Level</label>
+                    <input type="text" id="reg_course_year" name="course_year" placeholder="BS Information Technology - 2nd Year">
+                    <div class="field-error" id="reg_course_yearError"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg_password">Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="reg_password" name="password" placeholder="At least 8 characters" autocomplete="new-password">
+                            <button type="button" class="toggle-password" data-target="reg_password" aria-label="Show password">👁️</button>
+                        </div>
+                        <div class="field-error" id="reg_passwordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg_confirm_password">Confirm Password</label>
+                        <div class="password-wrap">
+                            <input type="password" id="reg_confirm_password" name="confirm_password" placeholder="Repeat your password" autocomplete="new-password">
+                            <button type="button" class="toggle-password" data-target="reg_confirm_password" aria-label="Show password">👁️</button>
+                        </div>
+                        <div class="field-error" id="reg_confirm_passwordError"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+
+            <p class="switch">Already registered? <a href="#login">Log in</a></p>
+            <p class="switch"><a href="#landing">&larr; Back to home</a></p>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         APP SHELL (sidebar + content) for logged-in users
+         ============================================================ -->
+    <div class="app-layout" id="appShell">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="brand sidebar-brand"><img class="brand-logo" src="images/logo.png" alt="Caraga State University"><span id="sidebarBrand">Student Feedback</span></div>
+
+            <!-- Student menu -->
+            <nav id="navStudent">
+                <a href="#dashboard" data-nav="dashboard">🏠 Dashboard</a>
+                <a href="#submit" data-nav="submit">📝 Submit Feedback</a>
+                <a href="#submissions" data-nav="submissions">📋 My Submissions</a>
+            </nav>
+
+            <!-- Administrator menu -->
+            <nav id="navAdmin">
+                <a href="#admin" data-nav="admin">📊 Dashboard</a>
+            </nav>
+
+            <div class="user-box">
+                <strong id="sidebarName">Loading...</strong>
+                <span id="sidebarId"></span>
+            </div>
+            <a class="logout-link" href="php/logout.php">🚪 Logout</a>
+        </aside>
+
+        <div class="main">
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </header>
+
+            <main class="content">
+
+                <!-- ---------- Student dashboard ---------- -->
+                <section class="view" id="view-dashboard">
+                    <div class="welcome-banner">
+                        <h2>Welcome, <span id="welcomeName">Student</span>!</h2>
+                        <p>Here is a summary of your feedback and complaints.</p>
+                    </div>
+
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="statTotal">0</div>
+                            <div class="stat-label">Total Submissions</div>
+                        </div>
+                        <div class="stat-card amber">
+                            <div class="stat-number" id="statPending">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statReview">0</div>
+                            <div class="stat-label">Under Review</div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-number" id="statResolved">0</div>
+                            <div class="stat-label">Resolved</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Quick Actions</h2>
+                        <div class="action-row">
+                            <a class="btn btn-primary" href="#submit">📝 Submit Feedback or Complaint</a>
+                            <a class="btn btn-outline" href="#submissions">📋 View My Submissions</a>
+                            <a class="btn btn-light" href="php/logout.php">🚪 Logout</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------- Submission form (create + edit) ---------- -->
+                <section class="view" id="view-submit">
+                    <div class="card">
+                        <h2 id="formHeading">New submission</h2>
+
+                        <div id="feedbackAlert" class="alert" role="alert"></div>
+
+                        <form id="feedbackForm" novalidate>
+                            <div class="form-group">
+                                <label for="fb_title">Title</label>
+                                <input type="text" id="fb_title" name="title" maxlength="150" placeholder="Short summary of your submission">
+                                <div class="field-error" id="fb_titleError"></div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fb_type">Type</label>
+                                    <select id="fb_type" name="type">
+                                        <option value="">-- Select type --</option>
+                                        <option value="Feedback">Feedback</option>
+                                        <option value="Complaint">Complaint</option>
+                                    </select>
+                                    <div class="field-error" id="fb_typeError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fb_category">Category</label>
+                                    <select id="fb_category" name="category">
+                                        <option value="">-- Select category --</option>
+                                        <option value="Academic">Academic</option>
+                                        <option value="Facilities">Facilities</option>
+                                        <option value="Faculty">Faculty</option>
+                                        <option value="Administration">Administration</option>
+                                        <option value="Student Services">Student Services</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <div class="field-error" id="fb_categoryError"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fb_description">Description</label>
+                                <textarea id="fb_description" name="description" maxlength="2000" placeholder="Describe your feedback or complaint in detail (10 to 2000 characters)"></textarea>
+                                <div class="field-hint"><span id="charCount">0 / 2000</span> &middot; The date is added automatically when you submit.</div>
+                                <div class="field-error" id="fb_descriptionError"></div>
+                            </div>
+
+                            <div class="action-row">
+                                <button type="submit" class="btn btn-primary" id="submitBtn">Submit</button>
+                                <a class="btn btn-light" href="#submissions">Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ---------- Student submission history ---------- -->
+                <section class="view" id="view-submissions">
+                    <div class="card">
+                        <div class="action-row" style="justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                            <h2 style="margin: 0;">Submission history</h2>
+                            <a class="btn btn-primary btn-sm" href="#submit">+ New Submission</a>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Type</th>
+                                        <th>Category</th>
+                                        <th>Description</th>
+                                        <th>Date Submitted</th>
+                                        <th>Status</th>
+                                        <th>Admin Response</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="submissionsBody">
+                                    <tr><td colspan="9" class="empty-state">Loading your submissions...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ---------- Administrator dashboard ---------- -->
+                <section class="view" id="view-admin">
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="adminStudents">0</div>
+                            <div class="stat-label">Registered Students</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="adminFeedback">0</div>
+                            <div class="stat-label">Feedback Submissions</div>
+                        </div>
+                        <div class="stat-card red">
+                            <div class="stat-number" id="adminComplaints">0</div>
+                            <div class="stat-label">Complaints</div>
+                        </div>
+                        <div class="stat-card amber">
+                            <div class="stat-number" id="adminPending">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="adminReview">0</div>
+                            <div class="stat-label">Under Review</div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-number" id="adminResolved">0</div>
+                            <div class="stat-label">Resolved</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>All Submissions</h2>
+
+                        <div class="toolbar">
+                            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search title, description, student name or ID">
+                            <select id="filterType" aria-label="Filter by type">
+                                <option value="">All types</option>
+                                <option value="Feedback">Feedback</option>
+                                <option value="Complaint">Complaint</option>
+                            </select>
+                            <select id="filterCategory" aria-label="Filter by category">
+                                <option value="">All categories</option>
+                                <option value="Academic">Academic</option>
+                                <option value="Facilities">Facilities</option>
+                                <option value="Faculty">Faculty</option>
+                                <option value="Administration">Administration</option>
+                                <option value="Student Services">Student Services</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <select id="filterStatus" aria-label="Filter by status">
+                                <option value="">All statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Under Review">Under Review</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Rejected">Rejected</option>
+                            </select>
+                            <button type="button" class="btn btn-light" id="clearFilters">Clear</button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Student</th>
+                                        <th>Title</th>
+                                        <th>Type</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Change Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminBody">
+                                    <tr><td colspan="9" class="empty-state">Loading submissions...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Details pop-up (admin) -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <h2 id="modalTitle">Submission Details</h2>
+            <div id="detailsContent"></div>
+
+            <!-- Admin response: status + a reply the student can read -->
+            <div class="reply-box">
+                <h3>Response to student</h3>
+                <div class="alert" id="replyAlert"></div>
+                <div class="form-group">
+                    <label for="reply_status">Status</label>
+                    <select id="reply_status">
+                        <option>Pending</option>
+                        <option>Under Review</option>
+                        <option>Resolved</option>
+                        <option>Rejected</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reply_text">Reply <span id="replyRequired" class="field-hint" style="display:inline;">(optional)</span></label>
+                    <textarea id="reply_text" maxlength="1000" placeholder="Explain what was done, or why this was rejected. The student will see this."></textarea>
+                    <div class="field-hint"><span id="replyCount">0 / 1000</span></div>
+                    <div class="field-error" id="reply_textError"></div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-light" id="closeModal">Close</button>
+                <button type="button" class="btn btn-primary" id="saveReply">Save Response</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer"></div>
+    <script src="js/script.js"></script>
+</body>
+</html>
